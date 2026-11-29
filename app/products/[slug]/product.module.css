@@ -1,0 +1,167 @@
+.productPage {
+  width: 100%;
+  min-height: 100vh;
+
+  padding: 32px 100px;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================
+   PRODUCT CONTAINER
+========================= */
+
+.product {
+  width: 100%;
+  max-width: 900px;
+
+  margin: 0 auto;
+}
+
+
+/* =========================
+   HERO IMAGE
+========================= */
+
+.heroImage {
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 1.75 / 1;
+
+  overflow: hidden;
+
+  background: #e7e7e7;
+}
+
+.image {
+  object-fit: cover;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.productHeader {
+  margin-top: 6px;
+}
+
+.productHeader h1 {
+  margin: 0;
+
+  font-family: var(--font-geist-sans);
+
+  font-size: var(--font-size-medium);
+  font-weight: 400;
+
+  line-height: 1.2;
+}
+
+.productHeader p {
+  max-width: 700px;
+
+  margin: 5px 0 0;
+
+  font-family: var(--font-geist-sans);
+
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+
+/* =========================
+   VIDEO
+========================= */
+
+.videoWrapper {
+  width: 100%;
+
+  margin-top: 38px;
+
+  background: #000;
+}
+
+.video {
+  display: block;
+
+  width: 100%;
+  height: auto;
+}
+
+
+/* =========================
+   CONTENT
+========================= */
+
+.content {
+  max-width: 700px;
+
+  margin-top: 45px;
+}
+
+.content p {
+  margin: 0 0 28px;
+
+  font-family: var(--font-geist-sans);
+
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+
+/* =========================
+   LARGE DESKTOP
+========================= */
+
+@media (min-width: 1400px) {
+  .productPage {
+    padding-left: 60px;
+    padding-right: 60px;
+  }
+
+  .product {
+    max-width: 1000px;
+  }
+
+  .heroImage {
+    aspect-ratio: 1.8 / 1;
+  }
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
+  .productPage {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
+  .product {
+    max-width: 100%;
+  }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+  .productPage {
+    padding: 0 20px 60px;
+  }
+
+  .heroImage {
+    aspect-ratio: 1.4 / 1;
+  }
+
+  .content p {
+    font-size: 15px;
+  }
+}

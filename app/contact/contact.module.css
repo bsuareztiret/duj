@@ -1,0 +1,76 @@
+
+.contact {
+  min-height: 100%;
+  padding: 100px 8%;
+  display: flex;
+  align-items: center;
+}
+
+.content {
+  width: 100%;
+  max-width: 650px;
+}
+
+.content h1 {
+  font-size: var(--font-size-medium);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  margin: 0;
+}
+
+.intro {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 20px 0 70px;
+}
+
+.contactDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+.contactItem {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contactItem span {
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+
+.contactItem a {
+  width: fit-content;
+  color: inherit;
+  font-size: 18px;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 4px;
+}
+
+.contactItem a:hover {
+  opacity: 0.5;
+}
+
+.location {
+  margin-top: 90px;
+  font-size: 12px;
+  opacity: 0.5;
+}
+
+@media (max-width: 768px) {
+  .contact {
+    padding: 70px 25px;
+  }
+
+  .intro {
+    margin-bottom: 55px;
+  }
+
+  .location {
+    margin-top: 70px;
+  }
+}

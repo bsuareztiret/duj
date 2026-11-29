@@ -1,0 +1,78 @@
+
+.aboutPage {
+  width: 100%;
+  min-height: 100vh;
+
+  padding:
+    32px
+    clamp(32px, 8vw, 124px)
+    100px;
+
+  background: var(--color-background);
+}
+
+.aboutContent {
+  width: 100%;
+  max-width: var(--content-max-width);
+}
+
+.aboutContent p {
+  margin: 0 0 var(--spacing-md);
+
+  color: var(--color-text);
+
+  font-family: var(--font-geist-sans);
+  font-size: var(--font-size-medium);
+  font-weight: 400;
+
+  line-height: var(--line-height-body);
+  letter-spacing: -0.015em;
+}
+
+.aboutContent .signature {
+  margin-top: var(--spacing-xl);
+  margin-bottom: 0;
+
+  font-family: var(--font-geist-sans);
+  font-size: var(--font-size-base);
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+  .aboutPage {
+    padding-left: 6vw;
+    padding-right: 6vw;
+  }
+
+  .aboutContent p {
+    font-size: var(--font-size-base);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .aboutPage {
+    min-height: calc(100vh - 80px);
+    padding: 48px 24px 70px;
+  }
+
+  .aboutContent p {
+    margin-bottom: var(--spacing-md);
+    font-size: var(--font-size-base);
+    line-height: 1.65;
+  }
+
+  .aboutContent .signature {
+    margin-top: var(--spacing-lg);
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 400px) {
+  .aboutPage {
+    padding: 36px 20px 60px;
+  }
+}

@@ -1,0 +1,581 @@
+/* =====================================
+   NAVBAR
+===================================== */
+
+.navbar {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 280px;
+  height: 100vh;
+
+  padding: 35px 0 35px 45px;
+
+  box-sizing: border-box;
+
+  background: white;
+
+  z-index: 1000;
+}
+
+
+/* =====================================
+   LOGO
+===================================== */
+
+.logo img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 80px;
+  object-fit: contain;
+}
+
+
+/* =====================================
+   DESKTOP GRAPHICS
+===================================== */
+
+.desktopGraphics {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  z-index: 1;
+}
+
+
+/* -------------------------------------
+   Horizontal line
+------------------------------------- */
+
+.horizontalLine {
+  position: absolute;
+
+  top: 105px;
+  left: 0;
+
+  width: 100%;
+  height: 80px;
+
+  overflow: visible;
+}
+
+.horizontalLine line {
+  stroke: black;
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+
+/* -------------------------------------
+   Vertical line
+------------------------------------- */
+
+.verticalLine {
+  position: absolute;
+
+  top: 35px;
+  left: 0;
+
+  width: 100%;
+  height: calc(100vh - 70px);
+
+  overflow: visible;
+}
+
+.verticalLine line {
+  stroke: black;
+  stroke-width: 0.8;
+  vector-effect: non-scaling-stroke;
+}
+
+
+/* =====================================
+   DESKTOP MENU
+===================================== */
+
+.desktopMenu {
+  position: relative;
+
+  z-index: 10;
+
+  margin-top: 100px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 18px;
+}
+
+
+/* =====================================
+   MAIN LINKS
+===================================== */
+
+.mainLink {
+  display: inline-block;
+
+  color: black;
+  text-decoration: none;
+
+  font-family: var(--font-geist-sans);
+
+  font-size: 20px;
+  font-weight: 400;
+
+  line-height: 1;
+
+  transition: opacity 150ms ease;
+}
+
+.mainLink:hover {
+  opacity: 0.5;
+}
+
+
+/* =====================================
+   PRODUCTS SUBMENU
+===================================== */
+
+.products {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.subMenu {
+  display: flex;
+  flex-direction: column;
+
+  margin-top: 8px;
+  padding-left: 10px;
+
+  gap: 3px;
+}
+
+.subMenu a {
+  color: black;
+  text-decoration: none;
+
+  font-family: var(--font-geist-sans);
+
+  font-size: 13px;
+  font-weight: 400;
+
+  line-height: 1.2;
+
+  transition: opacity 150ms ease;
+}
+
+.subMenu a:hover {
+  opacity: 0.5;
+}
+
+
+/* =====================================
+   MOBILE BUTTON
+===================================== */
+
+.menuButton {
+  display: none;
+
+  position: absolute;
+
+  top: 24px;
+  right: 24px;
+
+  width: 34px;
+  height: 30px;
+
+  padding: 0;
+
+  border: 0;
+
+  background: transparent;
+
+  cursor: pointer;
+
+  z-index: 1100;
+}
+
+
+/* =====================================
+   HAMBURGER LINES
+===================================== */
+
+.menuButton span {
+  display: block;
+
+  width: 100%;
+  height: 2px;
+
+  margin: 0 0 7px;
+
+  background: black;
+
+  transition:
+    transform 200ms ease,
+    opacity 200ms ease;
+}
+
+.menuButton span:last-child {
+  margin-bottom: 0;
+}
+
+
+/* =====================================
+   HAMBURGER -> X
+===================================== */
+
+.menuButtonOpen span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+
+.menuButtonOpen span:nth-child(2) {
+  opacity: 0;
+}
+
+.menuButtonOpen span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+
+/* =====================================
+   MOBILE MENU
+===================================== */
+
+.mobileMenu {
+  display: none;
+}
+
+
+/* =====================================
+   LARGE DESKTOP
+===================================== */
+
+@media (min-width: 1400px) {
+  .navbar {
+    width: 300px;
+
+    padding-left: 50px;
+  }
+
+  .desktopMenu {
+    margin-top: 105px;
+  }
+}
+
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 768px) {
+  .navbar {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 80px;
+
+    padding: 24px;
+
+    background: white;
+  }
+
+
+  /* -----------------------------------
+     Logo
+  ----------------------------------- */
+
+    .logo img {
+      max-height: 48px;
+      max-width: 180px;
+    }
+
+
+  /* -----------------------------------
+     Hide desktop elements
+  ----------------------------------- */
+
+  .desktopMenu,
+  .desktopGraphics {
+    display: none;
+  }
+
+
+  /* -----------------------------------
+     Hamburger
+  ----------------------------------- */
+
+  .menuButton {
+    display: block;
+  }
+
+
+  /* -----------------------------------
+     Fullscreen menu
+  ----------------------------------- */
+
+  .mobileMenu {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100vw;
+    height: 100dvh;
+
+    display: flex;
+
+    background: white;
+
+    visibility: hidden;
+    opacity: 0;
+
+    pointer-events: none;
+
+    transform: translateY(-10px);
+
+    transition:
+      opacity 200ms ease,
+      transform 200ms ease,
+      visibility 200ms ease;
+
+    z-index: 1000;
+  }
+
+
+  .mobileMenuOpen {
+    visibility: visible;
+
+    opacity: 1;
+
+    pointer-events: auto;
+
+    transform: translateY(0);
+  }
+
+
+  /* -----------------------------------
+     Menu content
+  ----------------------------------- */
+
+  .mobileMenuInner {
+    width: 100%;
+
+    padding: 120px 24px 40px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 30px;
+
+    overflow-y: auto;
+  }
+
+
+  /* -----------------------------------
+     Mobile main links
+  ----------------------------------- */
+
+  .mobileMainLink {
+    color: black;
+
+    text-decoration: none;
+
+    font-family: var(--font-geist-sans);
+
+    font-size: 34px;
+    font-weight: 400;
+
+    line-height: 1;
+  }
+
+
+  /* -----------------------------------
+     Mobile submenu
+  ----------------------------------- */
+
+  .mobileProducts {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobileSubMenu {
+    display: flex;
+    flex-direction: column;
+
+    margin-top: 18px;
+    padding-left: 16px;
+
+    gap: 12px;
+  }
+
+  .mobileSubMenu a {
+    color: black;
+
+    text-decoration: none;
+
+    font-family: var(--font-geist-sans);
+
+    font-size: 18px;
+    font-weight: 400;
+
+    line-height: 1.2;
+  }
+}
+
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 400px) {
+  .navbar {
+    height: 70px;
+
+    padding: 20px;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+
+  .menuButton {
+    top: 20px;
+    right: 20px;
+
+    width: 30px;
+  }
+
+  .mobileMenuInner {
+    padding: 105px 20px 30px;
+  }
+
+  .mobileMainLink {
+    font-size: 30px;
+  }
+
+  .mobileSubMenu a {
+    font-size: 17px;
+  }
+}
+
+/* =====================================
+   ACTIVE DESKTOP LINK
+===================================== */
+
+.activeLink {
+  padding: 4px 7px;
+
+  background: black;
+  color: white !important;
+}
+
+/* =====================================
+   ACTIVE DESKTOP SUB LINK
+===================================== */
+
+.activeSubLink {
+  display: inline-block;
+
+  padding: 2px 5px;
+
+  background: black;
+  color: white !important;
+}
+
+/* =====================================
+   MOBILE ACTIVE MAIN LINK
+===================================== */
+
+.mobileActiveLink {
+  display: inline-block;
+
+  width: fit-content;
+
+  padding: 7px 10px;
+
+  background: black;
+  color: white !important;
+}
+
+/* =====================================
+   MOBILE ACTIVE SUB LINK
+===================================== */
+
+.mobileActiveSubLink {
+  display: inline-block;
+
+  width: fit-content;
+
+  padding: 5px 8px;
+
+  background: black;
+  color: white !important;
+}
+
+
+/* =================================
+   PRODUCTS DROPDOWN
+================================= */
+
+.productsHeader,
+.mobileProductsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.subMenuToggle,
+.mobileSubMenuToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+.chevron {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+/* =================================
+   DESKTOP SUBMENU
+================================= */
+
+.subMenu {
+  display: flex;
+  flex-direction: column;
+}
+
+/* =================================
+   MOBILE SUBMENU
+================================= */
+
+.mobileSubMenu {
+  display: flex;
+  flex-direction: column;
+}
