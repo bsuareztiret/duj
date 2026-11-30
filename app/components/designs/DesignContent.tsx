@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 
+import { assetPath } from "@/lib/assetsPath";
 import type { DesignBlock, ImageBlock } from "@/data/designTypes";
 import styles from "./DesignContent.module.css";
 
@@ -40,7 +41,7 @@ export default function DesignContent({ blocks }: Props) {
                       aria-label={`Zoomer sur ${block.alt}`}
                     >
                       <Image
-                        src={block.src}
+                        src={assetPath(block.src)}
                         alt={block.alt}
                         loading="eager"
                         fill
@@ -52,7 +53,7 @@ export default function DesignContent({ blocks }: Props) {
                   ) : (
                     <div className={styles.imageWrapper}>
                       <Image
-                        src={block.src}
+                        src={assetPath(block.src)}
                         alt={block.alt}
                         loading="eager"
                         fill
@@ -164,7 +165,7 @@ export default function DesignContent({ blocks }: Props) {
             onClick={(event) => event.stopPropagation()}
           >
             <Image
-              src={zoomedImage.src}
+              src={assetPath(zoomedImage.src)}
               alt={zoomedImage.alt}
               loading="eager"
               fill

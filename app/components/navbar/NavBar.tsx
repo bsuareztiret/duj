@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
+import { assetPath } from "@/lib/assetsPath";
 import { designs } from "@/data/designs";
 import styles from "./navbar.module.css";
 
@@ -88,7 +89,7 @@ export default function NavBar() {
         onClick={closeMenu}
       >
         <Image
-          src="/images/logo_main_ss.png"
+          src={assetPath("/images/logo_main_ss.png")}
           alt="DED"
           width={820}
           height={428}

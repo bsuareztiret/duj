@@ -2,6 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 
+import { assetPath } from "@/lib/assetsPath";
 import { designs } from "@/data/designs";
 import styles from "./designs.module.css";
 
@@ -19,7 +20,7 @@ export default function ProductsPage() {
             >
               <div className={styles.productImage}>
                 <Image
-                  src={design.image}
+                  src={assetPath(design.image)}
                   alt={design.description}
                   loading="eager"
                   fill
