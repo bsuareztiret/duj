@@ -1,11 +1,11 @@
 
-import type { Product } from "./productTypes";
+import type { Design } from "./designTypes";
 
-export const products: Product[] = [
+export const designs: Design[] = [
   {
     slug: "drum",
     name: "DRUM",
-    image: "/images/products/drum/drum_tot_2000.png",
+    image: "/images/designs/drum/drum_tot_2000.png",
     description:
       "A passive percussion and drone module DIY kit in Eurorack format.",
 
@@ -13,7 +13,7 @@ export const products: Product[] = [
       // Main image
       {
         type: "image",
-        src: "/images/products/drum/drum_tot.png",
+        src: "/images/designs/drum/drum_tot.png",
         alt: "DRUM Eurorack percussion and drone module",
       },
 
@@ -83,7 +83,7 @@ export const products: Product[] = [
       // Detail image
       {
         type: "image",
-        src: "/images/products/drum/detail_drum.png",
+        src: "/images/designs/drum/detail_drum.png",
         alt: "Detailed view of the DRUM module",
       },
 
@@ -159,7 +159,7 @@ export const products: Product[] = [
       // Zoomable patch image
       {
         type: "image",
-        src: "/images/products/drum/patch-V3.jpg",
+        src: "/images/designs/drum/patch-V3.jpg",
         alt: "Patch used for the second DRUM demonstration",
         caption: "Patch used for the second demo",
         zoom: true,
@@ -195,14 +195,14 @@ export const products: Product[] = [
   {
     slug: "stand",
     name: "TEETH",
-    image: "/images/products/stand/render_2000.png",
+    image: "/images/designs/stand/render_2000.png",
     description:
       "A modular stand for standalone sound modules and synthesizers.",
 
     blocks: [
       {
         type: "image",
-        src: "/images/products/stand/render.png",
+        src: "/images/designs/stand/render.png",
         alt: "Teeth modular stand",
       },
 
@@ -233,7 +233,7 @@ export const products: Product[] = [
 
       {
         type: "image",
-        src: "/images/products/stand/20251109_155442.png",
+        src: "/images/designs/stand/20251109_155442.png",
         alt: "Miniteeth stand",
         caption: "",
       },

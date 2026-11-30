@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
-import { products } from "@/data/products";
+import { designs } from "@/data/designs";
 import styles from "./navbar.module.css";
 
 export default function NavBar() {
@@ -15,22 +15,22 @@ export default function NavBar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   // Ouverture automatique si on est sur une page produit.
-  // const isProductsActive = pathname.startsWith("/products");
+  // const isDesignsActive = pathname.startsWith("/products");
   // const isNotProducts = pathname !=("/about");
-  const isProductsActive = pathname === "/" || pathname.startsWith("/products");
+  const isDesignsActive = pathname === "/" || pathname.startsWith("/designs");
 
-  const [productsOpen] = useState<boolean | null>(null);
+  const [designsOpen] = useState<boolean | null>(null);
 
-  const [mobileProductsOpen] =
+  const [mobileDesignsOpen] =
     useState<boolean | null>(null);
 
-  const isDesktopProductsOpen =
-    productsOpen ?? isProductsActive;
-    // productsOpen ?? isNotProducts;
+  const isDesktopDesignsOpen =
+    designsOpen ?? isDesignsActive;
+    // designsOpen ?? isNotProducts;
 
-  const isMobileProductsOpen =
-    mobileProductsOpen ?? isProductsActive;
-    // mobileProductsOpen ?? isNotProducts;
+  const isMobileDesignsOpen =
+    mobileDesignsOpen ?? isDesignsActive;
+    // mobileDesignsOpen ?? isNotProducts;
 
   const [horizontalLine] = useState({
     startY: 45,
@@ -66,8 +66,8 @@ export default function NavBar() {
   /*
    * Détermine le produit actuellement consulté.
    */
-  const isProductActive = (slug: string) => {
-    return pathname === `/products/${slug}`;
+  const isDesignActive = (slug: string) => {
+    return pathname === `/designs/${slug}/`;
   };
 
   /*
@@ -140,32 +140,32 @@ export default function NavBar() {
 
           <div className={styles.productsHeader}>
             <Link
-              href="/products"
+              href="/designs"
               className={`${styles.mainLink} ${
-                isProductsActive
+                isDesignsActive
                 ? styles.activeLink
                 : ""
 
               }`}
             >
-              PRODUCTS
+              DESIGNS
             </Link>
 
           </div>
 
-          {isDesktopProductsOpen && (
+          {isDesktopDesignsOpen && (
             <div className={styles.subMenu}>
-              {products.map((product) => (
+              {designs.map((design) => (
                 <Link
-                  key={product.slug}
-                  href={`/products/${product.slug}`}
+                  key={design.slug}
+                  href={`/designs/${design.slug}`}
                   className={
-                    isProductActive(product.slug)
+                    isDesignActive(design.slug)
                       ? styles.activeSubLink
                       : ""
                   }
                 >
-                  {product.name}
+                  {design.name}
                 </Link>
               ))}
             </div>
@@ -237,32 +237,32 @@ export default function NavBar() {
           <div className={styles.mobileProducts}>
             <div className={styles.mobileProductsHeader}>
               <Link
-                href="/products"
+                href="/designs"
                 className={`${styles.mobileMainLink} ${
-                  isProductsActive
+                  isDesignsActive
                   ? styles.mobileActiveLink
                   : ""
                 }`}
                 onClick={closeMenu}
               >
-                PRODUCTS
+                DESIGNS
               </Link>
             </div>
 
-            {isMobileProductsOpen && (
+            {isMobileDesignsOpen && (
               <div className={styles.mobileSubMenu}>
-                {products.map((product) => (
+                {designs.map((design) => (
                   <Link
-                    key={product.slug}
-                    href={`/products/${product.slug}`}
+                    key={design.slug}
+                    href={`/designs/${design.slug}`}
                     className={
-                      isProductActive(product.slug)
+                      isDesignActive(design.slug)
                         ? styles.mobileActiveSubLink
                         : ""
                     }
                     onClick={closeMenu}
                   >
-                    {product.name}
+                    {design.name}
                   </Link>
                 ))}
               </div>

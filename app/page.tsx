@@ -1,4 +1,4 @@
-import ProductsPage from "./products/page";
+import ProductsPage from "./designs/page";
 
 export default function Home() {
   return (

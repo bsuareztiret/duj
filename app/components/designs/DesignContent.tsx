@@ -3,14 +3,14 @@
 import Image from "next/image";
 import { useState } from "react";
 
-import type { ProductBlock, ImageBlock } from "@/data/productTypes";
-import styles from "./ProductContent.module.css";
+import type { DesignBlock, ImageBlock } from "@/data/designTypes";
+import styles from "./DesignContent.module.css";
 
 type Props = {
-  blocks: ProductBlock[];
+  blocks: DesignBlock[];
 };
 
-export default function ProductContent({ blocks }: Props) {
+export default function DesignContent({ blocks }: Props) {
   const [zoomedImage, setZoomedImage] = useState<ImageBlock | null>(null);
 
   return (

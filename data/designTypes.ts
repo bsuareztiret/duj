@@ -41,7 +41,7 @@ export type LinkBlock = {
   url: string;
 };
 
-export type ProductBlock =
+export type DesignBlock =
   | TextBlock
   | ImageBlock
   | YoutubeBlock
@@ -49,10 +49,10 @@ export type ProductBlock =
   | ListBlock
   | LinkBlock;
 
-export type Product = {
+export type Design = {
   slug: string;
   name: string;
   image: string;
   description: string;
-  blocks: ProductBlock[];
+  blocks: DesignBlock[];
 };
