@@ -168,12 +168,12 @@ export const designs: Design[] = [
       // Prices
       {
         type: "highlight",
-        text: "DRUM kit with rim trigger: 87€. Shipping costume not included.",
+        text: "DRUM kit with rim trigger: 87€. Shipping cost not included.",
       },
 
       {
         type: "highlight",
-        text: "DRUM kit without rim trigger: 68€. Shipping costume not included.",
+        text: "DRUM kit without rim trigger: 68€. Shipping cost not included.",
       },
 
       {
